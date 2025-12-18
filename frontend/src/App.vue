@@ -24,14 +24,14 @@ const notes = ref([])
 const form = ref({ id: null, title: '', content: '' })
 
 const load = async () => {
-  notes.value = (await axios.get('http://localhost:8080/notes')).data
+  notes.value = (await axios.get('http://localhost:8080/notes').catch(e => alert("Произошла ошибка. Попробуйте повторить через минуту")))?.data
 }
 
 const save = async () => {
   if (form.value.id) {
-    await axios.put(`http://localhost:8080/notes/${form.value.id}`, form.value)
+    await axios.put(`http://localhost:8080/notes/${form.value.id}`, form.value).catch(e => alert("Произошла ошибка. Попробуйте повторить через минуту"))
   } else {
-    await axios.post('http://localhost:8080/notes', form.value)
+    await axios.post('http://localhost:8080/notes', form.value).catch(e => alert("Произошла ошибка. Попробуйте повторить через минуту"))
   }
   form.value = { id: null, title: '', content: '' }
   load()
