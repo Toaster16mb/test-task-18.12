@@ -1,6 +1,7 @@
 #!/bin/bash
 set -e
 
+composer install --no-interaction
 # Ждём пока база MySQL станет доступна
 echo "Waiting for database..."
 sleep 20

@@ -1,9 +1,11 @@
 FROM php:8.2-apache
 
-RUN apt-get update && apt-get install -y default-mysql-client
+RUN apt-get update && apt-get install -y default-mysql-client git zip
 
 RUN docker-php-ext-install pdo pdo_mysql
 RUN a2enmod rewrite
+
+COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
 
 ENV APACHE_DOCUMENT_ROOT /app/web
 
